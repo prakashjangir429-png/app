@@ -116,6 +116,9 @@ backend:
       - working: true
         agent: "main"
         comment: "JWT-based authentication with bcrypt password hashing. Tested with curl - registration and login working correctly"
+      - working: true
+        agent: "testing"
+        comment: "Comprehensive testing completed with backend_test.py. POST /api/auth/register and POST /api/auth/login both working perfectly. JWT tokens generated correctly. Duplicate registration properly rejected (400). Invalid credentials properly rejected (401). Authentication flow is robust and secure."
   
   - task: "Services API"
     implemented: true
@@ -128,6 +131,9 @@ backend:
       - working: true
         agent: "main"
         comment: "Service listing endpoint working. 6 default services initialized on startup (Hair, Makeup, Nails, Facial, Spa)"
+      - working: true
+        agent: "testing"
+        comment: "GET /api/services and GET /api/services/{service_id} thoroughly tested. Returns 6 services correctly (Hair Styling, Bridal Makeup, Manicure & Pedicure, Facial Treatment, Body Spa, Party Makeup). Service details include proper pricing, duration, and categories. Non-existent service IDs properly return 404."
   
   - task: "Booking Creation & Retrieval"
     implemented: true
@@ -140,6 +146,9 @@ backend:
       - working: true
         agent: "main"
         comment: "Booking endpoints tested with curl. Can create bookings with date/time/address and retrieve user bookings with service details"
+      - working: true
+        agent: "testing"
+        comment: "POST /api/bookings and GET /api/bookings extensively tested with authentication. Booking creation works with proper JWT token validation. Created booking includes service_id, date, time, address, notes. User bookings retrieval includes full service details and proper sorting by creation date. Authentication properly required for both endpoints."
 
   - task: "User Profile API"
     implemented: true
@@ -152,6 +161,9 @@ backend:
       - working: true
         agent: "main"
         comment: "User profile endpoint implemented with JWT authentication"
+      - working: true
+        agent: "testing"
+        comment: "GET /api/user/profile tested successfully with JWT authentication. Returns complete user profile (id, name, email, phone, created_at). Properly rejects invalid tokens with 401 status. Profile data matches registered user information accurately."
 
 frontend:
   - task: "Custom Splash Screen"
